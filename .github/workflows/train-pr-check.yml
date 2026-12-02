@@ -1,0 +1,34 @@
+name: train-pr-check
+# 트레인으로 가는 PR 검사. 트레인 빌드와 같은 방법으로 받고, 요구하는 frontend 값이 있는지 머지 전에 본다.
+on:
+  pull_request:
+    branches: ['bus/**', 'taxi/**', 'amb/**']
+permissions: { contents: read, packages: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      NODE_AUTH_TOKEN: "${{ github.token }}"
+      REF: "${{ github.base_ref }}"
+    steps:
+      - uses: actions/checkout@v4
+      - name: 트레인에 PR snapshot 을 들이지 않는다
+        run: node guard.mjs "$REF"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - run: pnpm install --frozen-lockfile
+      - name: tag 를 적은 패키지는 그 tag 의 최신을 받는다
+        run: |
+          tags=$(node -e "const d=require('./package.json').dependencies;console.log(Object.entries(d).filter(([n,s])=>n.startsWith('@mskwon1/')&&!/^\d/.test(s)).map(([n])=>n).join(' '))")
+          [ -z "$tags" ] && exit 0
+          if [ "$(pnpm -v | cut -d. -f1)" = 8 ]; then pnpm update --no-save $tags; else pnpm update $tags; fi
+      - name: 받은 버전과 frontend 커밋
+        run: |
+          node -e "
+            const fs=require('fs');const deps=require('./package.json').dependencies;
+            const rows=Object.entries(deps).filter(([n])=>n.startsWith('@mskwon1/')).map(([n,s])=>{const m=JSON.parse(fs.readFileSync('node_modules/'+n+'/package.json'));return '| '+n+' | '+s+' | '+m.version+' | '+(m.gitHead||'-').slice(0,7)+' |'});
+            const out=['### '+process.env.REF+' 로 가는 PR 이 받은 버전','','| 패키지 | package.json | 설치된 버전 | frontend 커밋 |','| --- | --- | --- | --- |',...rows,''].join('\n');
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,out);console.log(out);"
+      - name: 요구하는 frontend 값이 있는가
+        run: node check.mjs
