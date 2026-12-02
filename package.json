@@ -1,0 +1,13 @@
+{
+  "name": "flow-consumer-admin",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@8.15.9",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@mskwon1/flow-api-client": "1.1.36",
+    "@mskwon1/flow-repository-store": "0.2.51"
+  }
+}
