@@ -6,22 +6,22 @@ settings:
 
 dependencies:
   '@mskwon1/flow-api-client':
-    specifier: 0.0.0-pr1-18da545
-    version: 0.0.0-pr1-18da545
+    specifier: bus-20261209
+    version: 0.0.0-bus-20261209-53bb43f
   '@mskwon1/flow-repository-store':
-    specifier: 0.0.0-pr1-18da545
-    version: 0.0.0-pr1-18da545(@mskwon1/flow-api-client@0.0.0-pr1-18da545)
+    specifier: bus-20261209
+    version: 0.0.0-bus-20261209-53bb43f(@mskwon1/flow-api-client@0.0.0-bus-20261209-53bb43f)
 
 packages:
 
-  /@mskwon1/flow-api-client@0.0.0-pr1-18da545:
-    resolution: {integrity: sha512-X4ikJ1Krpb9EHjX8Ldaj8tGnCmQFHwnqDRwCWJVp6yu7EJczKvBSgjJAHMnH+ae08JcVXMoKzeUqcm7INIX1YQ==, tarball: https://npm.pkg.github.com/download/@mskwon1/flow-api-client/0.0.0-pr1-18da545/9603e37aab5a573557a0656dc49688bbd0270953}
+  /@mskwon1/flow-api-client@0.0.0-bus-20261209-53bb43f:
+    resolution: {integrity: sha512-qJ3MJuaNjTALXEvQzp4ZzIfFbc5wG6NZ4EZcbhxegW0/5XGhTDpRyc3/nFF1osZsDNOrJteTJw6QIVBysY5DeQ==, tarball: https://npm.pkg.github.com/download/@mskwon1/flow-api-client/0.0.0-bus-20261209-53bb43f/fc515daf02caf77f68144c0ae90d7a7d1e7d1f80}
     dev: false
 
-  /@mskwon1/flow-repository-store@0.0.0-pr1-18da545(@mskwon1/flow-api-client@0.0.0-pr1-18da545):
-    resolution: {integrity: sha512-puIXvmN9YPqF+TruVoKbc7YJI09WnkaiVZwY/j9dttzoyuRvq5GmnmZZC1fQflsof38IXWrhPHl08hfHvTQixg==, tarball: https://npm.pkg.github.com/download/@mskwon1/flow-repository-store/0.0.0-pr1-18da545/1eb3240252fe15993ec709756fd8f5287ec65713}
+  /@mskwon1/flow-repository-store@0.0.0-bus-20261209-53bb43f(@mskwon1/flow-api-client@0.0.0-bus-20261209-53bb43f):
+    resolution: {integrity: sha512-goAaOh15l3H6U41qfC0qfgtZZM68oPHUseoga7hCtsyqIs+mqnXnNSUkv+z7k0hoy1Hhm4ZouIo+On1+uckkrA==, tarball: https://npm.pkg.github.com/download/@mskwon1/flow-repository-store/0.0.0-bus-20261209-53bb43f/11dff0cbf267092fc09e68b99dd4ea216336ea24}
     peerDependencies:
       '@mskwon1/flow-api-client': '>=1.0.0'
     dependencies:
-      '@mskwon1/flow-api-client': 0.0.0-pr1-18da545
+      '@mskwon1/flow-api-client': 0.0.0-bus-20261209-53bb43f
     dev: false
