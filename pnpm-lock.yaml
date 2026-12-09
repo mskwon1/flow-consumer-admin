@@ -6,22 +6,22 @@ settings:
 
 dependencies:
   '@mskwon1/flow-api-client':
-    specifier: 0.0.0-pr28-b5c26e1
-    version: 0.0.0-pr28-b5c26e1
+    specifier: 0.0.0-bus-20270106-49017ba
+    version: 0.0.0-bus-20270106-49017ba
   '@mskwon1/flow-repository-store':
     specifier: 0.2.55
-    version: 0.2.55(@mskwon1/flow-api-client@0.0.0-pr28-b5c26e1)
+    version: 0.2.55(@mskwon1/flow-api-client@0.0.0-bus-20270106-49017ba)
 
 packages:
 
-  /@mskwon1/flow-api-client@0.0.0-pr28-b5c26e1:
-    resolution: {integrity: sha512-CrV7FEwXK+JsmNAP/MLeVS/ubMVMwtkpyyy+NrlG+GtxukmOZiox64YC85cTuoZbAwnpojWTjmtzRTPL1GDE9Q==, tarball: https://npm.pkg.github.com/download/@mskwon1/flow-api-client/0.0.0-pr28-b5c26e1/3e6c142cf5057d3c5c59d9c51927c6826bdf4d3f}
+  /@mskwon1/flow-api-client@0.0.0-bus-20270106-49017ba:
+    resolution: {integrity: sha512-/3eANhkSkjcuQoIRXHE8N65amtwDMgzFRNIx/MLQUVpvHo5wuwM9pqp8Q8RT8NRyJIgQ/awxT3M+CLvGYQd0bg==, tarball: https://npm.pkg.github.com/download/@mskwon1/flow-api-client/0.0.0-bus-20270106-49017ba/669b97cc644516b6282c742eed6d9b91d125ca67}
     dev: false
 
-  /@mskwon1/flow-repository-store@0.2.55(@mskwon1/flow-api-client@0.0.0-pr28-b5c26e1):
+  /@mskwon1/flow-repository-store@0.2.55(@mskwon1/flow-api-client@0.0.0-bus-20270106-49017ba):
     resolution: {integrity: sha512-uZtQrrmUJoMmySAz1/W7L0IKy/mkLa4uVL9Fb+tXQqBXvwZEOxgrggTvcN7nZtimQ90HVvg6Omvc4pjChUhpAw==, tarball: https://npm.pkg.github.com/download/@mskwon1/flow-repository-store/0.2.55/905cf0626d6106440da41e677f33597bf8db2a3b}
     peerDependencies:
       '@mskwon1/flow-api-client': ^1.1.43
     dependencies:
-      '@mskwon1/flow-api-client': 0.0.0-pr28-b5c26e1
+      '@mskwon1/flow-api-client': 0.0.0-bus-20270106-49017ba
     dev: false
