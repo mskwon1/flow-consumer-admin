@@ -8,6 +8,6 @@
   },
   "dependencies": {
     "@mskwon1/flow-api-client": "0.0.0-bus-20261230-b3cd359",
-    "@mskwon1/flow-repository-store": "0.0.0-bus-20261230-b3cd359"
+    "@mskwon1/flow-repository-store": "0.2.54"
   }
 }
